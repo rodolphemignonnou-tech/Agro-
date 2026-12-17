@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro+ — Le marché agricole en ligne</title>
+<meta name="description" content="Achetez et vendez des produits agricoles directement avec les producteurs. Commande simple par WhatsApp.">
+<meta property="og:title" content="Agro+ — Le marché agricole en ligne">
+<meta property="og:description" content="Achetez et vendez des produits agricoles directement avec les producteurs.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vert: #1B4332;
+    --vert-clair: #2D6A4F;
+    --ocre: #C97B2E;
+    --or: #E8A838;
+    --creme: #F7F3EC;
+    --blanc: #FAFAF7;
+    --gris: #6B7280;
+    --gris-clair: #E5E7EB;
+    --texte: #1A1A1A;
+    --wa: #1FA855;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--blanc); color: var(--texte); min-height: 100vh; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+
+  /* NAV */
+  nav { background: var(--vert); padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--or); text-decoration: none; }
+  .logo span { color: #fff; font-weight: 300; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,.85); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--or); }
+  .btn-wa-nav { background: var(--wa); color: #fff; text-decoration: none; padding: .5rem 1rem; border-radius: 8px; font-size: .85rem; font-weight: 600; transition: filter .2s; white-space: nowrap; }
+  .btn-wa-nav:hover { filter: brightness(1.1); }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--vert) 0%, var(--vert-clair) 60%, #40916C 100%); padding: 4rem 1.5rem 3.5rem; text-align: center; }
+  .hero-tag { display: inline-block; background: rgba(232,168,56,.2); color: var(--or); border: 1px solid rgba(232,168,56,.4); font-size: .75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: .3rem .9rem; border-radius: 20px; margin-bottom: 1.2rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; line-height: 1.2; margin-bottom: 1rem; }
+  .hero h1 em { font-style: normal; color: var(--or); }
+  .hero p { color: rgba(255,255,255,.8); font-size: 1.05rem; max-width: 520px; margin: 0 auto 2rem; line-height: 1.6; }
+  .search-bar { display: flex; max-width: 560px; margin: 0 auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.2); }
+  .search-bar input { flex: 1; min-width: 0; border: none; outline: none; padding: .95rem 1rem; font-size: .95rem; font-family: inherit; background: transparent; }
+  .search-bar button { background: var(--ocre); color: #fff; border: none; padding: 0 1.5rem; font-size: .9rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .search-bar button:hover { background: #b56c22; }
+  .hero-points { display: flex; justify-content: center; gap: 2rem; margin-top: 2.2rem; flex-wrap: wrap; }
+  .hero-points div { color: rgba(255,255,255,.85); font-size: .85rem; }
+  .hero-points b { color: var(--or); }
+
+  /* CATEGORIES */
+  .categories-section { padding: 2rem 1.5rem; background: var(--creme); border-bottom: 1px solid #E5DDD0; }
+  .section-label { font-size: .72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--ocre); margin-bottom: 1rem; text-align: center; }
+  .categories-grid { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+  .cat-pill { display: flex; align-items: center; gap: .5rem; padding: .55rem 1.1rem; border-radius: 40px; border: 1.5px solid var(--gris-clair); background: #fff; cursor: pointer; font-size: .88rem; font-weight: 500; font-family: inherit; color: var(--texte); transition: all .2s; }
+  .cat-pill:hover, .cat-pill.active { background: var(--vert); border-color: var(--vert); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(27,67,50,.2); }
+
+  /* PRODUITS */
+  .main-content { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 1rem; }
+  .products-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap; }
+  .products-header h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--vert); }
+  .controls { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .controls select { border: 1.5px solid var(--gris-clair); border-radius: 7px; padding: .45rem .8rem; font-size: .85rem; color: var(--texte); background: #fff; cursor: pointer; font-family: inherit; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.2rem; }
+  .product-card { background: #fff; border: 1px solid var(--gris-clair); border-radius: 12px; overflow: hidden; transition: all .25s; cursor: pointer; position: relative; display: flex; flex-direction: column; }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.1); }
+  .product-badge { position: absolute; top: 10px; left: 10px; background: var(--vert); color: #fff; font-size: .68rem; font-weight: 600; padding: .2rem .55rem; border-radius: 4px; letter-spacing: .5px; text-transform: uppercase; z-index: 2; }
+  .product-badge.promo { background: var(--ocre); }
+  .product-badge.nouveau { background: #7C3AED; }
+  .product-image { height: 140px; background: var(--creme); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+  .product-body { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
+  .product-cat { font-size: .7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--ocre); font-weight: 600; margin-bottom: .3rem; }
+  .product-name { font-size: 1rem; font-weight: 600; margin-bottom: .25rem; line-height: 1.3; }
+  .product-seller { font-size: .8rem; color: var(--gris); margin-bottom: .6rem; }
+  .product-seller span { color: var(--vert); font-weight: 500; }
+  .product-footer { margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--creme); display: flex; flex-direction: column; gap: .7rem; }
+  .product-price { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--vert); }
+  .product-price small { font-family: 'Inter', sans-serif; font-size: .75rem; color: var(--gris); font-weight: 400; margin-left: 2px; }
+  .btn-order { background: var(--wa); color: #fff; border: none; padding: .6rem .8rem; border-radius: 8px; font-size: .85rem; font-weight: 600; cursor: pointer; font-family: inherit; text-align: center; text-decoration: none; display: block; transition: filter .2s; }
+  .btn-order:hover { filter: brightness(1.1); }
+  .empty { grid-column: 1/-1; color: var(--gris); text-align: center; padding: 2rem 1rem; line-height: 1.6; }
+
+  /* VENDRE */
+  .promo-banner { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.5rem 0; }
+  .promo-inner { background: linear-gradient(120deg, var(--vert) 0%, #40916C 100%); border-radius: 16px; padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+  .promo-inner h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #fff; margin-bottom: .4rem; }
+  .promo-inner p { color: rgba(255,255,255,.8); font-size: .92rem; line-height: 1.5; }
+  .btn-white { background: #fff; color: var(--vert); padding: .75rem 1.5rem; border-radius: 8px; font-size: .9rem; font-weight: 600; white-space: nowrap; text-decoration: none; transition: all .2s; }
+  .btn-white:hover { background: var(--or); }
+
+  footer { background: var(--vert); color: rgba(255,255,255,.7); text-align: center; padding: 1.5rem; font-size: .82rem; margin-top: 3rem; line-height: 1.6; }
+  footer strong { color: var(--or); }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 200; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .25s; padding: 1rem; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: #fff; border-radius: 16px; padding: 1.8rem; max-width: 480px; width: 100%; max-height: 92vh; overflow-y: auto; transform: scale(.94); transition: transform .25s; }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--vert); margin-bottom: .6rem; padding-right: 2rem; }
+  .modal-close { float: right; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gris); }
+  .modal-img { height: 150px; background: var(--creme); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 4.5rem; margin-bottom: 1rem; }
+  .modal-desc { font-size: .9rem; color: var(--gris); line-height: 1.6; margin: .6rem 0; }
+  .modal-meta { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: 1rem 0; }
+  .meta-item { background: var(--creme); border-radius: 8px; padding: .7rem; }
+  .meta-item .label { font-size: .7rem; color: var(--gris); text-transform: uppercase; letter-spacing: 1px; margin-bottom: .2rem; }
+  .meta-item .value { font-size: .9rem; font-weight: 600; }
+  .modal-price { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--vert); margin: 1rem 0 .4rem; }
+  .modal-price small { font-family: 'Inter', sans-serif; font-size: .8rem; color: var(--gris); }
+  .modal-actions { display: flex; gap: .8rem; margin-top: 1rem; }
+  .qty-control { display: flex; align-items: center; gap: .3rem; border: 1.5px solid var(--gris-clair); border-radius: 8px; padding: 0 .4rem; }
+  .qty-control button { background: none; border: none; font-size: 1.2rem; cursor: pointer; padding: .4rem .5rem; color: var(--vert); font-weight: 600; }
+  .qty-control span { font-weight: 600; min-width: 24px; text-align: center; }
+  .modal-actions .btn-order { flex: 1; padding: .75rem; font-size: .92rem; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .promo-inner { flex-direction: column; text-align: center; padding: 1.8rem 1.4rem; }
+    .hero { padding: 3rem 1.2rem 2.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="logo">Agro<span>+</span></a>
+  <ul class="nav-links">
+    <li><a href="#top">Accueil</a></li>
+    <li><a href="#produits">Produits</a></li>
+    <li><a href="#vendre">Vendre</a></li>
+  </ul>
+  <a class="btn-wa-nav" id="navWa" href="#" target="_blank" rel="noopener">💬 Nous écrire</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-tag">🌱 Marché agricole en ligne</div>
+  <h1>La <em>terre nourrit</em>,<br>nous connectons.</h1>
+  <p>Trouvez des produits agricoles auprès des producteurs et commandez directement par WhatsApp.</p>
+  <form class="search-bar" onsubmit="event.preventDefault(); applyFilters(); document.getElementById('produits').scrollIntoView();">
+    <input type="search" id="searchInput" placeholder="Rechercher un produit ou un vendeur" aria-label="Rechercher un produit ou un vendeur" oninput="applyFilters()">
+    <button type="submit">Rechercher</button>
+  </form>
+  <div class="hero-points">
+    <div><b>1.</b> Choisissez un produit</div>
+    <div><b>2.</b> Envoyez votre commande sur WhatsApp</div>
+    <div><b>3.</b> Convenez de la livraison avec le vendeur</div>
+  </div>
+</header>
+
+<section class="categories-section">
+  <div class="section-label">Parcourir par catégorie</div>
+  <div class="categories-grid" id="cats"></div>
+</section>
+
+<div class="main-content" id="produits">
+  <div class="products-header">
+    <h2 id="productsTitle">Tous les produits</h2>
+    <div class="controls">
+      <select id="regionSelect" aria-label="Filtrer par région" onchange="applyFilters()">
+        <option value="">Toutes les régions</option>
+        <option>Nord</option><option>Sud</option><option>Est</option><option>Ouest</option><option>Centre</option>
+      </select>
+      <select id="sortSelect" aria-label="Trier les produits" onchange="applyFilters()">
+        <option value="">Trier : par défaut</option>
+        <option value="asc">Prix croissant</option>
+        <option value="desc">Prix décroissant</option>
+      </select>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<section class="promo-banner" id="vendre">
+  <div class="promo-inner">
+    <div>
+      <h3>Vous produisez ? Vendez sur Agro+</h3>
+      <p>Envoyez-nous un message WhatsApp avec votre produit, votre prix et votre localisation. Nous le mettons en ligne.</p>
+    </div>
+    <a class="btn-white" id="sellWa" href="#" target="_blank" rel="noopener">Proposer mes produits →</a>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" onclick="closeModal()" aria-label="Fermer">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  © 2026 <strong>Agro+</strong> — une application de <strong>Mjr'agri</strong>, filiale de MJR Roots &amp; Impact<br>
+  Les commandes se confirment directement avec le vendeur.
+</footer>
+
+<script>
+/* ═══ À MODIFIER ═══
+   1) Votre numéro WhatsApp, au format international sans + ni espaces.
+      Exemple pour le Bénin : "22901234567"  (229 + votre numéro)
+      Laissé vide, WhatsApp s'ouvre sans destinataire. */
+const WHATSAPP_NUMBER = "2290167599738";
+
+/* 2) Vos produits. Les lignes ci-dessous sont des EXEMPLES : remplacez-les
+      par vos vrais produits avant de partager le site. */
+const products = [
+  { id:1,  name:"Maïs jaune séché",       cat:"cereales", icon:"🌽", price:12500,  unit:"100 kg",   seller:"Ferme Diallo (exemple)",     region:"Nord",   badge:"",        desc:"Maïs séché naturellement au soleil, pour l'alimentation humaine et animale.", stock:"4,5 tonnes", livraison:"3-5 jours" },
+  { id:2,  name:"Tomates fraîches",       cat:"legumes",  icon:"🍅", price:3200,   unit:"10 kg",    seller:"Coop. Agro Sud (exemple)",   region:"Sud",    badge:"promo",   desc:"Tomates bien mûres, calibre moyen, pour la transformation ou la vente au détail.", stock:"800 kg", livraison:"24h" },
+  { id:3,  name:"Mangues Kent",           cat:"fruits",   icon:"🥭", price:5500,   unit:"20 kg",    seller:"Verger Koné (exemple)",      region:"Ouest",  badge:"nouveau", desc:"Mangues à maturité, sucrées et peu fibreuses.", stock:"2,2 tonnes", livraison:"2-3 jours" },
+  { id:4,  name:"Lait frais entier",      cat:"laitier",  icon:"🥛", price:800,    unit:"1 litre",  seller:"Élevage Mbaye (exemple)",    region:"Centre", badge:"",        desc:"Lait entier frais, collecte matin et soir.", stock:"500 litres / jour", livraison:"Le jour même" },
+  { id:5,  name:"Riz paddy",              cat:"cereales", icon:"🌾", price:18000,  unit:"100 kg",   seller:"Rizière du Delta (exemple)", region:"Est",    badge:"",        desc:"Riz paddy longue graine à fort rendement.", stock:"12 tonnes", livraison:"5-7 jours" },
+  { id:6,  name:"Oignons rouges",         cat:"legumes",  icon:"🧅", price:2800,   unit:"25 kg",    seller:"GAEC Traoré (exemple)",      region:"Nord",   badge:"promo",   desc:"Oignons rouges bien conservés, stockage de plusieurs mois possible.", stock:"6 tonnes", livraison:"2-4 jours" },
+  { id:7,  name:"Semences de mil",        cat:"semences", icon:"🌱", price:9500,   unit:"5 kg",     seller:"AgroSeed Pro (exemple)",     region:"Centre", badge:"nouveau", desc:"Semences de mil améliorées, adaptées au climat sec.", stock:"500 kg", livraison:"3-5 jours" },
+  { id:8,  name:"Poulets de chair",       cat:"elevage",  icon:"🐔", price:4200,   unit:"1 pièce",  seller:"Ferme Avicole Est (exemple)",region:"Est",    badge:"",        desc:"Poulets de 45 jours, élevage en plein air.", stock:"3 000 sujets", livraison:"À convenir" },
+  { id:9,  name:"Motoculteur 6 CV",       cat:"materiel", icon:"🚜", price:850000, unit:"unité",    seller:"AgroMat (exemple)",          region:"Sud",    badge:"nouveau", desc:"Motoculteur diesel avec fraise et charrue, garantie 2 ans.", stock:"8 unités", livraison:"7-10 jours" },
+  { id:10, name:"Bananes plantain",       cat:"fruits",   icon:"🍌", price:4000,   unit:"30 kg",    seller:"Plantation Yao (exemple)",   region:"Ouest",  badge:"",        desc:"Plantains fermes, cuisson parfaite.", stock:"5 tonnes", livraison:"2-3 jours" },
+  { id:11, name:"Haricots blancs",        cat:"cereales", icon:"🫘", price:7200,   unit:"50 kg",    seller:"Coop. Dembélé (exemple)",    region:"Nord",   badge:"",        desc:"Haricots secs triés, humidité inférieure à 12 %.", stock:"3 tonnes", livraison:"3-5 jours" },
+  { id:12, name:"Fromage peul artisanal", cat:"laitier",  icon:"🧀", price:2500,   unit:"500 g",    seller:"Fromagerie Sow (exemple)",   region:"Centre", badge:"nouveau", desc:"Fromage artisanal au lait de vache, affiné 3 semaines.", stock:"150 pièces / semaine", livraison:"3 jours" }
+];
+
+const categories = [
+  ["tous","🌾","Tous"], ["cereales","🌽","Céréales"], ["legumes","🥬","Légumes"], ["fruits","🍊","Fruits"],
+  ["elevage","🐄","Élevage"], ["materiel","🚜","Matériel"], ["semences","🌱","Semences"], ["laitier","🥛","Produits laitiers"]
+];
+const catName = Object.fromEntries(categories.map(c => [c[0], c[2]]));
+const badgeText = { promo:"% Promo", nouveau:"✨ Nouveau" };
+
+let currentCat = "tous";
+let qty = 1;
+
+function waLink(text) {
+  const base = WHATSAPP_NUMBER ? "https://wa.me/" + WHATSAPP_NUMBER : "https://wa.me/";
+  return base + "?text=" + encodeURIComponent(text);
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmt(n) { return n.toLocaleString("fr-FR"); }
+
+function orderLink(p, q) {
+  return waLink(`Bonjour, je souhaite commander : ${q} × ${p.unit} de « ${p.name} » à ${fmt(p.price)} FCFA / ${p.unit} (vendeur : ${p.seller}). Pouvez-vous me confirmer la disponibilité et la livraison ? Merci.`);
+}
+
+function renderCats() {
+  document.getElementById("cats").innerHTML = categories.map(([id, icon, label]) =>
+    `<button class="cat-pill${id === currentCat ? " active" : ""}" onclick="setCat('${id}')">${icon} ${label}</button>`
+  ).join("");
+}
+
+function setCat(id) {
+  currentCat = id;
+  document.getElementById("productsTitle").textContent = id === "tous" ? "Tous les produits" : catName[id];
+  renderCats();
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const region = document.getElementById("regionSelect").value;
+  const sort = document.getElementById("sortSelect").value;
+  let list = products.filter(p =>
+    (currentCat === "tous" || p.cat === currentCat) &&
+    (!region || p.region === region) &&
+    (!q || p.name.toLowerCase().includes(q) || p.seller.toLowerCase().includes(q))
+  );
+  if (sort === "asc") list = list.slice().sort((a, b) => a.price - b.price);
+  if (sort === "desc") list = list.slice().sort((a, b) => b.price - a.price);
+  renderProducts(list);
+}
+
+function renderProducts(list) {
+  const grid = document.getElementById("productsGrid");
+  if (!list.length) {
+    grid.innerHTML = `<p class="empty">Aucun produit ne correspond à votre recherche.<br>Essayez une autre catégorie ou une autre région.</p>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => `
+    <article class="product-card" onclick="openProduct(${p.id})">
+      ${p.badge ? `<div class="product-badge ${p.badge}">${badgeText[p.badge]}</div>` : ""}
+      <div class="product-image">${p.icon}</div>
+      <div class="product-body">
+        <div class="product-cat">${catName[p.cat]}</div>
+        <div class="product-name">${esc(p.name)}</div>
+        <div class="product-seller">par <span>${esc(p.seller)}</span> · ${esc(p.region)}</div>
+        <div class="product-footer">
+          <div class="product-price">${fmt(p.price)} FCFA<small>/ ${esc(p.unit)}</small></div>
+          <a class="btn-order" href="${orderLink(p, 1)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+function openProduct(id) {
+  const p = products.find(x => x.id === id);
+  qty = 1;
+  document.getElementById("modalBody").innerHTML = `
+    <h3 id="modalTitle">${esc(p.name)}</h3>
+    <div class="modal-img">${p.icon}</div>
+    <div class="product-cat">${catName[p.cat]} · ${esc(p.region)}</div>
+    <p class="modal-desc">${esc(p.desc)}</p>
+    <div class="modal-meta">
+      <div class="meta-item"><div class="label">Vendeur</div><div class="value">${esc(p.seller)}</div></div>
+      <div class="meta-item"><div class="label">Disponible</div><div class="value">${esc(p.stock)}</div></div>
+      <div class="meta-item"><div class="label">Livraison</div><div class="value">${esc(p.livraison)}</div></div>
+      <div class="meta-item"><div class="label">Unité de vente</div><div class="value">${esc(p.unit)}</div></div>
+    </div>
+    <div class="modal-price">${fmt(p.price)} FCFA <small>/ ${esc(p.unit)}</small></div>
+    <div class="modal-actions">
+      <div class="qty-control">
+        <button onclick="changeQty(-1, ${p.id})" aria-label="Diminuer la quantité">−</button>
+        <span id="qtyVal">1</span>
+        <button onclick="changeQty(1, ${p.id})" aria-label="Augmenter la quantité">+</button>
+      </div>
+      <a class="btn-order" id="modalOrder" href="${orderLink(p, 1)}" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+    </div>`;
+  document.getElementById("modalOverlay").classList.add("open");
+}
+
+function changeQty(d, id) {
+  qty = Math.max(1, qty + d);
+  document.getElementById("qtyVal").textContent = qty;
+  document.getElementById("modalOrder").href = orderLink(products.find(x => x.id === id), qty);
+}
+
+function closeModal() { document.getElementById("modalOverlay").classList.remove("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+document.getElementById("navWa").href = waLink("Bonjour Agro+, j'ai une question.");
+document.getElementById("sellWa").href = waLink("Bonjour Agro+, je souhaite vendre mes produits. Produit : … Prix : … Quantité disponible : … Localisation : …");
+
+renderCats();
+applyFilters();
+</script>
+</body>
+</html>
